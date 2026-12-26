@@ -16,11 +16,11 @@ bool odczytpliku::odczyt() {
 
 	std::string linia;
 
-	std::getline(plikcsv, linia);	//	Pobranie pierwszego wiersza pliku csv w celu pominiêcia go
+	std::getline(plikcsv, linia); //pobranie pierwszego wiersza pliku csv w celu pominiêcia go
 
 	//	Petla pobiera wiersze pliku csv. Nadpisuje  je do zmiennej "linia" pomijajac naglowek.
 	while (std::getline(plikcsv, linia)) {
-		std::stringstream ss(linia);	//	zmienna "linia" zostaje skopiowana do ss
+		std::stringstream ss(linia); //zmienna "linia" zostaje skopiowana do ss
 		std::string bufor;
 		std::string imienazwisko;
 		std::vector<std::string> wiersz;
@@ -50,14 +50,14 @@ bool odczytpliku::odczyt() {
 
 		//	Warunek dodajacy pusta komorke w przypadku braku danych w Embarked
 		if (wiersz.size() == 11) wiersz.push_back("");
-		
+
 		//	Zapis pojedynczych slow bufora do jednego wiersza wektora
 		macierzt.push_back(wiersz);
 	}
 
 	//	kontrolne wyswietlenie macierzy
-	for (int i = 0; i < macierzt.size();i++) {
-		for (int j = 0; j < macierzt[i].size();j++) {
+	for (int i = 0; i < macierzt.size(); i++) {
+		for (int j = 0; j < macierzt[i].size(); j++) {
 			std::cout << macierzt[i][j];
 		}
 
