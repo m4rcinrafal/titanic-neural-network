@@ -9,13 +9,13 @@ struct pasazer {
 	int pclass = 0;
 	std::string name;
 	std::string sex;
-	double age = 0.0; //wartoœæ 0.0 oznacza brak danych w pliku csv
+	double age = 0.0; // Wartoœæ 0.0 oznacza brak danych w pliku csv
 	int sibsp = 0;
 	int parch = 0;
 	std::string ticket;
 	double fare = 0.0;
 	std::string cabin;
-	char embarked = '?'; //podobnie jak wczesniej wartoœæ '?' oznacza brak danych w pliku
+	char embarked = '?'; // Podobnie jak wczesniej wartosc '?' oznacza brak danych w pliku
 };
 
 class listapasazerow {
@@ -24,8 +24,11 @@ public:
 
 private:
 	struct wezel {
-		pasazer dane; //dane odpowiada pojedynczemu pasazerowi
-		std::unique_ptr<wezel> nastepny; //unikalny wskaznik na nastepny element listy
+		// Dane odpowiadaj¹ pojedynczemu pasa¿erowi
+		pasazer dane;
+		// Wskaznik na nastepny wezel
+		std::unique_ptr<wezel> nastepny;
 	};
-	std::unique_ptr<wezel> glowa; //wskaznik na pierwszy element listy
+	// Wskaznik na pierwszy element listy
+	std::unique_ptr<wezel> glowa; 
 };
