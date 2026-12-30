@@ -2,6 +2,7 @@
 
 #include <string>
 #include <memory>
+#include <ostream>
 
 struct pasazer {
 	int passengerid = 0;
@@ -9,7 +10,7 @@ struct pasazer {
 	int pclass = 0;
 	std::string name;
 	std::string sex;
-	double age = 0.0; // Wartoœæ 0.0 oznacza brak danych w pliku csv
+	double age = 0.0; // Wartosc 0.0 oznacza brak danych w pliku csv
 	int sibsp = 0;
 	int parch = 0;
 	std::string ticket;
@@ -21,6 +22,7 @@ struct pasazer {
 class listapasazerow {
 public:
 	void dodaj(const pasazer& p);
+	void zapisz(std::ostream& os) const;
 
 private:
 	struct wezel {
@@ -29,6 +31,7 @@ private:
 		// Wskaznik na nastepny wezel
 		std::unique_ptr<wezel> nastepny;
 	};
+
 	// Wskaznik na pierwszy element listy
 	std::unique_ptr<wezel> glowa; 
 };

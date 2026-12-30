@@ -1,5 +1,7 @@
 #include "linkedlist.h"
 
+#include <fstream>
+
 // Metoda dodajaca kopie pasazera "p" na koniec listy
 void listapasazerow::dodaj(const pasazer& p) {
 	// Tworzy nowy wezel zawierajacy miejsce na dane pasazera i wskaznik na kolejny wezel
@@ -22,4 +24,29 @@ void listapasazerow::dodaj(const pasazer& p) {
 
 	// Podpina utworzony wezel na koniec listy
 	aktualny->nastepny = std::move(nowywezel);
+}
+
+// Zapisuje dane pasazerow do strumienia (plik lub ekran)
+void listapasazerow::zapisz(std::ostream& os) const {
+	// Tworzy wskaznik na pierwszy wezel; const, poniewaz nie chcemy edytowac danych
+	const wezel* aktwezel = glowa.get();
+
+	// Zapisuje kazdego pasazera w osobnej linii, pola oddzielone ';'
+	while (aktwezel != nullptr) {
+		os << aktwezel->dane.passengerid << ";";
+		os << aktwezel->dane.survived << ";";
+		os << aktwezel->dane.pclass << ";";
+		os << aktwezel->dane.name << ";";
+		os << aktwezel->dane.sex << ";";
+		os << aktwezel->dane.age << ";";
+		os << aktwezel->dane.sibsp << ";";
+		os << aktwezel->dane.parch << ";";
+		os << aktwezel->dane.ticket << ";";
+		os << aktwezel->dane.fare << ";";
+		os << aktwezel->dane.cabin << ";";
+		os << aktwezel->dane.embarked << '\n';
+
+		// Przechodzi do kolejnego wezla
+		aktwezel = aktwezel->nastepny.get();
+	}
 }
