@@ -1,25 +1,26 @@
-#include "neuron.h"
-#include "dataset.h" //	tymczasowe do wyswietlenia zawartosci macierzy
+#include "dataset.h"
 
 #include <iostream>
+#include <fstream>
 
 int main() {
-	//	Wektor odpowiadajacy za dane wejsciowe (dane chwilowo zastepujace plik do treningu)
-	std::vector<double>wejscia{ 3.0, 22.0, 7.25 };
+	odczytpliku o;
 
-	// Obiekt klasy neuron
-	Neuron n1;
+	// Wywolanie metody wczytujacej dane i zapisujacej do listy
+	if (o.odczyt() == false) {
+		std::cout << "Nie udalo sie otworzyc pliku train.csv\n";
+		return 1;
+	}
 
-	// Wywolanie metody z argumentem
-	double wynik = n1.oblicz(wejscia);
+	// Utworzenie pliku na dane pasazerow
+	std::ofstream pasazerowietxt("pasazerowie.txt");
+	if (!pasazerowietxt.is_open()) {
+		std::cout << "Nie udalo sie otworzyc pliku pasazerowie.txt\n";
+		return 1;
+	}
 
-	// Wypisanie wyniku 
-	std::cout << "Wynik: " << wynik << std::endl;
-
-	//	tymczsowy obiekt do wyswietlenia i sprawdzenia zawartosci macierzy
-	odczytpliku o1;
-	o1.odczyt();
-	// ------------------------
+	// Zapisanie do pliku danych z listy
+	o.lista.zapisz(pasazerowietxt);
 
 	return 0;
 }
