@@ -19,7 +19,7 @@ int main() {
 		return 1;
 	}
 
-	// Zapisanie do pliku danych z listy 
+	// Zapisanie do pliku danych z listy
 	o.lista.zapisz(pasazerowietxt);
 
 	return 0;
