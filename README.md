@@ -1,4 +1,4 @@
-# Titanic Neural Network
+# Titanic Neural Network 
 
 Prosta sieć neuronowa napisana od zera w C++, która na podstawie danych pasażera przewiduje, czy przeżył katastrofę Titanica.
 
