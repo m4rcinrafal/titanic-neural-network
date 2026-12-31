@@ -5,7 +5,7 @@
 #include <sstream>
 #include <algorithm>
 
-// Metoda zwraca prawda/falsz, odczytuje plik i zapisuje dane do macierzy
+// Odczytuje plik i zapisuje dane do listy
 bool odczytpliku::odczyt() {
 	std::ifstream plikcsv("train.csv");
 
@@ -22,6 +22,7 @@ bool odczytpliku::odczyt() {
 		std::string bufor;
 		std::string imienazwisko;
 		std::vector<std::string> wiersz;
+		pasazer osoba;
 		int j = 0;
 
 		// Oddziela slowa od ',' usuwa '"' i zapisuje slowa do bufora
@@ -36,7 +37,7 @@ bool odczytpliku::odczyt() {
 			// Dodaje przecinek po nazwisku
 			if (j == 1) imienazwisko += ",";
 
-			// Zapisuje imie i nazwisko do jednej komorki macierzy
+			// Zapisuje imie i nazwisko do jednej komorki 
 			if (j == 2) {
 				wiersz.push_back(imienazwisko);
 				imienazwisko.clear();
@@ -49,17 +50,22 @@ bool odczytpliku::odczyt() {
 		// Dodaje pusta komorke w przypadku braku danych w Embarked
 		if (wiersz.size() == 11) wiersz.push_back("");
 
-		// Zapis pojedynczych slow bufora do jednego wiersza macierzy
-		macierzt.push_back(wiersz);
-	}
+		// przepisuje dane z wiersza do pol obiektu osoba
+		osoba.passengerid = std::stoi(wiersz[0]);
+		osoba.survived = std::stoi(wiersz[1]);
+		osoba.pclass = std::stoi(wiersz[2]);
+		osoba.name = wiersz[3];
+		osoba.sex = wiersz[4];
+		if (!wiersz[5].empty()) osoba.age = std::stod(wiersz[5]);
+		osoba.sibsp = std::stoi(wiersz[6]);
+		osoba.parch = std::stoi(wiersz[7]);
+		osoba.ticket = wiersz[8];
+		osoba.fare = std::stod(wiersz[9]);
+		osoba.cabin = wiersz[10];
+		if (!wiersz[11].empty()) osoba.embarked = wiersz[11][0];
 
-	// Kontrolne wyswietlenie macierzy
-	for (int i = 0; i < macierzt.size(); i++) {
-		for (int j = 0; j < macierzt[i].size(); j++) {
-			std::cout << macierzt[i][j];
-		}
-
-		std::cout << " ||ilosc komorek macierzy: " << macierzt[i].size() << "   " << i + 2 << "\n";
+		// Zapisuje pasazera do wezla w liscie
+		lista.dodaj(osoba);
 	}
 
 	plikcsv.close();

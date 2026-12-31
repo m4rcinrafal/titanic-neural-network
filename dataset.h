@@ -1,13 +1,12 @@
 #pragma once
+#include "linkedlist.h"
 
 #include <vector>
 #include <string>
 
 class odczytpliku {
 public:
-	//	Wektor w ktorym sa przechowywane dane pasazerow po wczytaniu z pliku csv (bez przecinkow)
-	std::vector<std::vector<std::string>>macierzt;
+	// Lista jednokierunkowa przechowujaca odczytane dane pasazerow
+	listapasazerow lista;
 	bool odczyt();
-
-private:
 };
