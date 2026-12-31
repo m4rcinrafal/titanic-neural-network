@@ -26,7 +26,7 @@ public:
 
 private:
 	struct wezel {
-		// Dane odpowiadaj¹ pojedynczemu pasa¿erowi
+		// Dane odpowiadaja pojedynczemu pasazerowi
 		pasazer dane;
 		// Wskaznik na nastepny wezel
 		std::unique_ptr<wezel> nastepny;
