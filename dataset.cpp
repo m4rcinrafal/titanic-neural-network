@@ -14,7 +14,7 @@ bool odczytpliku::odczyt() {
 
 	std::string linia;
 
-	std::getline(plikcsv, linia); // Pobiera pierwszy wiersz pliku csv w celu pominiêcia go
+	std::getline(plikcsv, linia); // Pobiera pierwszy wiersz pliku csv w celu pominiecia go
 
 	// Pobiera wiersze pliku csv. Nadpisuje je do zmiennej "linia" pomijajac naglowek.
 	while (std::getline(plikcsv, linia)) {
@@ -50,7 +50,7 @@ bool odczytpliku::odczyt() {
 		// Dodaje pusta komorke w przypadku braku danych w Embarked
 		if (wiersz.size() == 11) wiersz.push_back("");
 
-		// przepisuje dane z wiersza do pol obiektu osoba
+		// Przepisuje dane z wiersza do pol obiektu osoba
 		osoba.passengerid = std::stoi(wiersz[0]);
 		osoba.survived = std::stoi(wiersz[1]);
 		osoba.pclass = std::stoi(wiersz[2]);
