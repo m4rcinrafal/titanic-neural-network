@@ -21,6 +21,13 @@ struct pasazer {
 
 class listapasazerow {
 public:
+	// Konstruktory i operatory przypisania
+	listapasazerow() = default;
+	listapasazerow(const listapasazerow& zrodlo);
+	listapasazerow(listapasazerow&& zrodlo) = default;
+	listapasazerow& operator= (const listapasazerow& zrodlo);
+	listapasazerow& operator= (listapasazerow&& zrodlo) = default;
+
 	void dodaj(const pasazer& p);
 	void zapisz(std::ostream& os) const;
 	const pasazer* wyszukaj(int id) const;
