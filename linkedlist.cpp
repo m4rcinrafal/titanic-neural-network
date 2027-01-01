@@ -1,5 +1,6 @@
 #include "linkedlist.h"
 
+#include <iostream>
 #include <fstream>
 
 // Metoda dodajaca kopie pasazera "p" na koniec listy
@@ -49,4 +50,20 @@ void listapasazerow::zapisz(std::ostream& os) const {
 		// Przechodzi do kolejnego wezla
 		aktwezel = aktwezel->nastepny.get();
 	}
+}
+
+// Wyszukuje pasazera po podanym id
+const pasazer* listapasazerow::wyszukaj(int id)const {
+	const wezel* szukany = glowa.get();
+
+	// Idzie po liscie,az znajdzie id lub lista sie skonczy
+	while (szukany != nullptr && szukany->dane.passengerid != id) {
+		szukany = szukany->nastepny.get();
+	}
+
+	// Nie ma pasazera o wskazanym id
+	if (szukany == nullptr) return nullptr;
+
+	// Zwraca adres danych znalezionego pasazera
+	return &szukany->dane;
 }

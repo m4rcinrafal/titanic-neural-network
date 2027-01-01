@@ -23,6 +23,7 @@ class listapasazerow {
 public:
 	void dodaj(const pasazer& p);
 	void zapisz(std::ostream& os) const;
+	const pasazer* wyszukaj(int id) const;
 
 private:
 	struct wezel {
@@ -33,5 +34,5 @@ private:
 	};
 
 	// Wskaznik na pierwszy element listy
-	std::unique_ptr<wezel> glowa; 
+	std::unique_ptr<wezel> glowa;
 };
