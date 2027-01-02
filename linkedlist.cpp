@@ -3,6 +3,22 @@
 #include <iostream>
 #include <fstream>
 
+// Konstruktor kopiujacy liste pasazerow
+listapasazerow::listapasazerow(const listapasazerow& zrodlo) {
+	const wezel* akt = zrodlo.glowa.get();
+
+	// Tworzy kopie listy wezel po wezle
+	while (akt != nullptr) {
+		dodaj(akt->dane);
+		akt = akt->nastepny.get();
+	}
+}
+
+//
+//listapasazerow& listapasazerow::operator= (const listapasazerow& zrodlo) {
+//
+//}
+
 // Metoda dodajaca kopie pasazera "p" na koniec listy
 void listapasazerow::dodaj(const pasazer& p) {
 	// Tworzy nowy wezel zawierajacy miejsce na dane pasazera i wskaznik na kolejny wezel
